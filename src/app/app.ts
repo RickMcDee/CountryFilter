@@ -2,22 +2,19 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
-  ElementRef,
   inject,
   signal,
-  viewChild,
 } from '@angular/core';
-import { DecimalPipe, SlicePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { resource } from '@angular/core';
 import { CountryService } from './services/country.service';
 import { MovieService } from './services/movie.service';
+import { MovieDetailDialog } from './movie-detail-dialog/movie-detail-dialog';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, SlicePipe, DecimalPipe],
+  imports: [FormsModule, MovieDetailDialog],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,7 +22,6 @@ import { MovieService } from './services/movie.service';
 export class App {
   private readonly countryService = inject(CountryService);
   private readonly movieService = inject(MovieService);
-  private readonly dialogEl = viewChild<ElementRef<HTMLDialogElement>>('movieDialog');
 
   protected readonly countriesResource = resource({
     loader: () => firstValueFrom(this.countryService.getCountries()),
@@ -51,27 +47,6 @@ export class App {
       firstValueFrom(this.movieService.getMoviesByCountry(params.country, params.page)),
   });
 
-  protected readonly movieDetailResource = resource({
-    params: () => {
-      const id = this.selectedMovieId();
-      return id !== null ? id : undefined;
-    },
-    loader: ({ params: movieId }) =>
-      firstValueFrom(this.movieService.getMovieDetail(movieId)),
-  });
-
-  constructor() {
-    effect(() => {
-      const el = this.dialogEl()?.nativeElement;
-      if (!el) return;
-      if (this.selectedMovieId() !== null) {
-        el.showModal();
-      } else {
-        el.close();
-      }
-    });
-  }
-
   protected onCountryChange(country: string): void {
     this.currentPage.set(1);
     this.selectedCountry.set(country);
@@ -91,11 +66,5 @@ export class App {
 
   protected closeDialog(): void {
     this.selectedMovieId.set(null);
-  }
-
-  protected onDialogBackdropClick(event: MouseEvent): void {
-    if ((event.target as HTMLElement).tagName === 'DIALOG') {
-      this.closeDialog();
-    }
   }
 }
