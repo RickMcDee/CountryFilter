@@ -13,7 +13,7 @@
       <select
         id="country-select"
         [ngModel]="selectedCountry()"
-        (ngModelChange)="selectedCountry.set($event)"
+        (ngModelChange)="onCountryChange($event)"
       >
         <option value="" disabled>-- Please choose a country --</option>
         @for (country of countries(); track country.iso_3166_1) {
@@ -47,6 +47,11 @@
           </li>
         }
       </ul>
+      <nav class="pagination">
+        <button (click)="prevPage()" [disabled]="currentPage() === 1">&#8249; Zurück</button>
+        <span>Seite {{ currentPage() }} von {{ response.total_pages }}</span>
+        <button (click)="nextPage()" [disabled]="currentPage() === response.total_pages">Weiter &#8250;</button>
+      </nav>
     }
   }
 </main>

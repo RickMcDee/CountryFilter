@@ -27,10 +27,28 @@ export class App {
   );
 
   protected selectedCountry = signal<string>('');
+  protected currentPage = signal<number>(1);
 
   protected readonly moviesResource = resource({
-    params: () => this.selectedCountry() || undefined,
-    loader: ({ params: countryCode }) =>
-      firstValueFrom(this.movieService.getMoviesByCountry(countryCode)),
+    params: () => {
+      const country = this.selectedCountry();
+      if (!country) return undefined;
+      return { country, page: this.currentPage() };
+    },
+    loader: ({ params }) =>
+      firstValueFrom(this.movieService.getMoviesByCountry(params.country, params.page)),
   });
+
+  protected onCountryChange(country: string): void {
+    this.currentPage.set(1);
+    this.selectedCountry.set(country);
+  }
+
+  protected prevPage(): void {
+    this.currentPage.update((p) => p - 1);
+  }
+
+  protected nextPage(): void {
+    this.currentPage.update((p) => p + 1);
+  }
 }
