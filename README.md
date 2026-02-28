@@ -1,59 +1,68 @@
 # CountryFilter
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
+Eine Angular-App, die beliebte Filme nach Herkunftsland filtert. Nach der Auswahl eines Landes aus der Dropdown-Liste werden die populärsten Produktionen dieses Landes als Poster-Grid mit Titel angezeigt.
 
-## Development server
+Die Daten werden über die API von [The Movie Database (TMDB)](https://www.themoviedb.org/) bereitgestellt.
 
-To start a local development server, run:
+---
+
+## Voraussetzungen
+
+- Node.js 22+
+- Ein TMDB API Key ([kostenlos erhältlich](https://www.themoviedb.org/settings/api))
+
+---
+
+## Lokale Entwicklung
+
+### 1. Abhängigkeiten installieren
+
+```bash
+npm install
+```
+
+### 2. API Key konfigurieren
+
+```bash
+cp public/env.js.example public/env.js
+```
+
+`public/env.js` öffnen und den eigenen TMDB API Key eintragen:
+
+```js
+window.__env = {
+  TMDB_API_KEY: 'dein-api-key'
+};
+```
+
+Diese Datei ist gitignored und wird nie ins Repository eingecheckt.
+
+### 3. Entwicklungsserver starten
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Die App ist unter `http://localhost:4200` erreichbar.
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Docker
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Image bauen
 
 ```bash
-ng generate --help
+docker build -t country-filter .
 ```
 
-## Building
+### Container starten
 
-To build the project run:
+Der API Key wird zur Laufzeit über die Umgebungsvariable `TMDB_API_KEY` übergeben:
 
 ```bash
-ng build
+docker run -p 8080:80 -e TMDB_API_KEY=dein-api-key country-filter
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Die App ist anschließend unter `http://localhost:8080` erreichbar.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+> Der API Key wird erst beim Start des Containers in die statische Datei `env.js` geschrieben und ist nicht im Image enthalten.
