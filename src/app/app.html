@@ -16,7 +16,7 @@
         (ngModelChange)="selectedCountry.set($event)"
       >
         <option value="" disabled>-- Please choose a country --</option>
-        @for (country of countriesResource.value(); track country.iso_3166_1) {
+        @for (country of countries(); track country.iso_3166_1) {
           <option [value]="country.iso_3166_1">{{ country.english_name }}</option>
         }
       </select>

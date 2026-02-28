@@ -43,3 +43,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Environment files with secrets (use environment.example.ts as template)
+src/environments/environment.ts

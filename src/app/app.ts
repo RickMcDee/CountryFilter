@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { resource } from '@angular/core';
@@ -17,6 +17,12 @@ export class App {
   protected readonly countriesResource = resource({
     loader: () => firstValueFrom(this.countryService.getCountries()),
   });
+
+  protected readonly countries = computed(() =>
+    [...(this.countriesResource.value() ?? [])].sort((a, b) =>
+      a.english_name.localeCompare(b.english_name),
+    ),
+  );
 
   protected selectedCountry = signal<string>('');
 }
