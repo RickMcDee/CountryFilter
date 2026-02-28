@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { resource } from '@angular/core';
 import { CountryService } from './services/country.service';
+import { MovieService } from './services/movie.service';
 
 @Component({
   selector: 'app-root',
@@ -13,6 +14,7 @@ import { CountryService } from './services/country.service';
 })
 export class App {
   private readonly countryService = inject(CountryService);
+  private readonly movieService = inject(MovieService);
 
   protected readonly countriesResource = resource({
     loader: () => firstValueFrom(this.countryService.getCountries()),
@@ -25,4 +27,10 @@ export class App {
   );
 
   protected selectedCountry = signal<string>('');
+
+  protected readonly moviesResource = resource({
+    params: () => this.selectedCountry() || undefined,
+    loader: ({ params: countryCode }) =>
+      firstValueFrom(this.movieService.getMoviesByCountry(countryCode)),
+  });
 }
