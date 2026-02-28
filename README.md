@@ -8,7 +8,7 @@ Die Daten werden über die API von [The Movie Database (TMDB)](https://www.themo
 
 ## Voraussetzungen
 
-- Node.js 22+
+- Node.js 25+
 - Ein TMDB API Key ([kostenlos erhältlich](https://www.themoviedb.org/settings/api))
 
 ---
