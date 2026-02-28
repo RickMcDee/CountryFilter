@@ -15,6 +15,20 @@ export interface Movie {
   genre_ids: number[];
 }
 
+export interface WatchProvider {
+  logo_path: string;
+  provider_id: number;
+  provider_name: string;
+  display_priority: number;
+}
+
+export interface WatchProviderEntry {
+  link: string;
+  flatrate?: WatchProvider[];
+  buy?: WatchProvider[];
+  rent?: WatchProvider[];
+}
+
 export interface MovieDetail {
   id: number;
   title: string;
@@ -26,6 +40,7 @@ export interface MovieDetail {
   poster_path: string | null;
   tagline: string;
   genres: { id: number; name: string }[];
+  'watch/providers': { results: Record<string, WatchProviderEntry> };
 }
 
 export interface MovieResponse {

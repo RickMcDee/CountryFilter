@@ -93,6 +93,40 @@
               Auf IMDb öffnen
             </a>
           }
+          @if (detail['watch/providers'].results['DE']; as providers) {
+            <div class="watch-providers">
+              @if (providers.flatrate?.length) {
+                <div class="watch-providers__group">
+                  <span class="watch-providers__label">Streaming</span>
+                  <div class="watch-providers__logos">
+                    @for (p of providers.flatrate; track p.provider_id) {
+                      <img class="provider-logo" [src]="'https://image.tmdb.org/t/p/w45' + p.logo_path" [alt]="p.provider_name" [title]="p.provider_name" />
+                    }
+                  </div>
+                </div>
+              }
+              @if (providers.rent?.length) {
+                <div class="watch-providers__group">
+                  <span class="watch-providers__label">Leihen</span>
+                  <div class="watch-providers__logos">
+                    @for (p of providers.rent; track p.provider_id) {
+                      <img class="provider-logo" [src]="'https://image.tmdb.org/t/p/w45' + p.logo_path" [alt]="p.provider_name" [title]="p.provider_name" />
+                    }
+                  </div>
+                </div>
+              }
+              @if (providers.buy?.length) {
+                <div class="watch-providers__group">
+                  <span class="watch-providers__label">Kaufen</span>
+                  <div class="watch-providers__logos">
+                    @for (p of providers.buy; track p.provider_id) {
+                      <img class="provider-logo" [src]="'https://image.tmdb.org/t/p/w45' + p.logo_path" [alt]="p.provider_name" [title]="p.provider_name" />
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          }
         </div>
       </div>
     }
