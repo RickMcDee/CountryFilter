@@ -1,0 +1,31 @@
+<main class="container">
+  <h1>Country Filter</h1>
+
+  @if (countriesResource.isLoading()) {
+    <p class="status-message">Loading countries…</p>
+  } @else if (countriesResource.error()) {
+    <p class="status-message status-message--error">
+      Failed to load countries. Please try again later.
+    </p>
+  } @else {
+    <div class="select-wrapper">
+      <label for="country-select">Select a country</label>
+      <select
+        id="country-select"
+        [ngModel]="selectedCountry()"
+        (ngModelChange)="selectedCountry.set($event)"
+      >
+        <option value="" disabled>-- Please choose a country --</option>
+        @for (country of countriesResource.value(); track country.iso_3166_1) {
+          <option [value]="country.iso_3166_1">{{ country.english_name }}</option>
+        }
+      </select>
+    </div>
+
+    @if (selectedCountry()) {
+      <p class="selection-info">
+        Selected: <strong>{{ selectedCountry() }}</strong>
+      </p>
+    }
+  }
+</main>
