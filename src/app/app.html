@@ -31,7 +31,8 @@
     } @else if (moviesResource.value(); as response) {
       <ul class="movie-list">
         @for (movie of response.results; track movie.id) {
-          <li class="movie-card">
+          <li class="movie-card" (click)="openDialog(movie.id)" role="button" tabindex="0"
+              (keydown.enter)="openDialog(movie.id)">
             @if (movie.poster_path) {
               <img
                 class="movie-card__poster"
@@ -55,3 +56,46 @@
     }
   }
 </main>
+
+<dialog #movieDialog (click)="onDialogBackdropClick($event)" (close)="closeDialog()">
+  <div class="dialog-content">
+    @if (movieDetailResource.isLoading()) {
+      <p class="status-message">Wird geladen…</p>
+    } @else if (movieDetailResource.error()) {
+      <p class="status-message status-message--error">Fehler beim Laden der Filmdetails.</p>
+    } @else if (movieDetailResource.value(); as detail) {
+      <div class="dialog-body">
+        @if (detail.poster_path) {
+          <img
+            class="dialog-poster"
+            [src]="'https://image.tmdb.org/t/p/w185' + detail.poster_path"
+            [alt]="detail.title"
+          />
+        }
+        <div class="dialog-info">
+          <h2 class="dialog-title">{{ detail.title }}</h2>
+          @if (detail.tagline) {
+            <p class="dialog-tagline">{{ detail.tagline }}</p>
+          }
+          <p class="dialog-meta">
+            {{ detail.release_date | slice: 0 : 4 }}
+            @if (detail.runtime) { &bull; {{ detail.runtime }} min }
+            &bull; &#9733; {{ detail.vote_average | number: '1.1-1' }}
+          </p>
+          <p class="dialog-overview">{{ detail.overview }}</p>
+          @if (detail.imdb_id) {
+            <a
+              class="imdb-button"
+              [href]="'https://www.imdb.com/title/' + detail.imdb_id"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Auf IMDb öffnen
+            </a>
+          }
+        </div>
+      </div>
+    }
+    <button class="dialog-close" (click)="closeDialog()">&#x2715;</button>
+  </div>
+</dialog>
