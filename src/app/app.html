@@ -22,10 +22,31 @@
       </select>
     </div>
 
-    @if (selectedCountry()) {
-      <p class="selection-info">
-        Selected: <strong>{{ selectedCountry() }}</strong>
+    @if (moviesResource.isLoading()) {
+      <p class="status-message">Loading movies…</p>
+    } @else if (moviesResource.error()) {
+      <p class="status-message status-message--error">
+        Failed to load movies. Please try again later.
       </p>
+    } @else if (moviesResource.value(); as response) {
+      <ul class="movie-list">
+        @for (movie of response.results; track movie.id) {
+          <li class="movie-card">
+            @if (movie.poster_path) {
+              <img
+                class="movie-card__poster"
+                [src]="'https://image.tmdb.org/t/p/w154' + movie.poster_path"
+                [alt]="movie.title"
+              />
+            } @else {
+              <div class="movie-card__poster movie-card__poster--placeholder">
+                No poster available
+              </div>
+            }
+            <p class="movie-card__title">{{ movie.title }}</p>
+          </li>
+        }
+      </ul>
     }
   }
 </main>
