@@ -38,6 +38,6 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
-# Environment files with secrets (use environment.example.ts as template)
-src/environments/environment.ts
+# Runtime config with API keys (use public/env.js.example as template)
+public/env.js
 .claude/*
